@@ -1,0 +1,28 @@
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**"]
+
+permissions:
+  id-token: write   # lets GitHub prove who it is to AWS (no stored keys)
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-2
+
+      # --exclude keeps the question papers safe: they are uploaded separately
+      - name: Copy site files to S3
+        run: aws s3 sync site/ "s3://${{ secrets.BUCKET_NAME }}" --delete --exclude "papers/*"
+
+      - name: Refresh CloudFront
+        run: aws cloudfront create-invalidation --distribution-id "${{ secrets.DISTRIBUTION_ID }}" --paths "/*"

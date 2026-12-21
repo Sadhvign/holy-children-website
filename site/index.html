@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Holy Children School, Hassan</title>
+  <meta name="description" content="Holy Children School, Jayanagar, Hassan. Notices, academic calendar, previous years' question papers and admissions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&family=Noto+Sans:wght@400;700&family=Noto+Sans+Kannada:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 1. TOP STRIP: phone + email (blue) -->
+<div class="strip">
+  <!-- CHANGE: real phone and email -->
+  <span>📞 +91 00000 00000</span>
+  <span>✉️ holychildren.hassan@gmail.com</span>
+</div>
+
+<!-- 2. HEADER (white): logo + name, call / WhatsApp, language -->
+<header class="top">
+  <a href="#home" class="brand">
+    <img src="images/logo.png" alt="" class="logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo logo-fallback',textContent:'HC'}))">
+    <span>
+      <strong data-i18n="schoolName">Holy Children School</strong>
+      <small data-i18n="motto">Jayanagar, Hassan · Since the 1980s</small>
+    </span>
+  </a>
+  <div class="actions">
+    <!-- CHANGE: put the school's real numbers here (91 = India code) -->
+    <a class="btn call" href="tel:+910000000000">📞 <span data-i18n="call">Call</span></a>
+    <a class="btn wa" href="https://wa.me/910000000000">💬 <span data-i18n="whatsapp">WhatsApp</span></a>
+    <button id="langBtn" class="btn lang" type="button">ಕನ್ನಡ</button>
+  </div>
+</header>
+
+<!-- 3. MENU (blue bar) -->
+<nav class="menu">
+  <a href="#home" data-i18n="home">Home</a>
+  <a href="#about" data-i18n="about">About</a>
+  <a href="#facilities" data-i18n="facilities">Facilities</a>
+  <a href="#notices" data-i18n="notices">Notices</a>
+  <a href="#papers" data-i18n="papers">Question papers</a>
+  <a href="#admissions" data-i18n="admissions">Admissions</a>
+  <a href="#contact" data-i18n="contact">Contact</a>
+</nav>
+
+<!-- 4. NEWS STRIP: shows the newest notice from data/notices.json -->
+<div class="news"><b data-i18n="newsLabel">Latest</b> <span id="newsText"></span></div>
+
+<main>
+  <!-- 5. HERO: one compressed photo (images/hero.jpg, under 200 KB) -->
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h1 data-i18n="welcome">Welcome to Holy Children School</h1>
+      <p data-i18n="heroLine">Caring for the children of Hassan since the 1980s.</p>
+      <a href="#admissions" class="btn big" data-i18n="applyNow">Admissions open: enquire now</a>
+    </div>
+  </section>
+
+  <!-- 6. QUICK BUTTONS: icons so parents who read little can still use them -->
+  <section class="quick">
+    <a href="#papers" class="tile">🔍<span data-i18n="papers">Question papers</span></a>
+    <a href="#notices" class="tile">📅<span data-i18n="calendar">Calendar &amp; notices</span></a>
+    <a href="#admissions" class="tile">📝<span data-i18n="admissions">Admissions</span></a>
+    <a href="#contact" class="tile">📍<span data-i18n="directions">Directions</span></a>
+  </section>
+
+  <!-- 7. WELCOME / ABOUT -->
+  <section id="about" class="block about">
+    <div>
+      <h2 data-i18n="aboutTitle">About our school</h2>
+      <!-- CHANGE: replace with the real message from the Principal / Trust (also in js/lang.js, key aboutText) -->
+      <p data-i18n="aboutText">Founded in the 1980s by Saraswathi Education Trust, Holy Children School serves about 450 students with 40 dedicated staff. Write the Principal's welcome message here.</p>
+      <p class="two-btns">
+        <a href="#admissions" class="btn" data-i18n="admissions">Admissions</a>
+        <a href="#contact" class="btn ghost" data-i18n="contact">Contact</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 8. NUMBERS (CHANGE to the real numbers) -->
+  <section class="stats">
+    <div><b>450+</b><span data-i18n="statStudents">Students</span></div>
+    <div><b>40+</b><span data-i18n="statStaff">Teachers and staff</span></div>
+    <div><b>40</b><span data-i18n="statYears">Years of service</span></div>
+    <div><b>1–10</b><span data-i18n="statClasses">Classes</span></div>
+  </section>
+
+  <!-- 9. FACILITIES: add photos as images/fac-classrooms.jpg etc. (under 150 KB each) -->
+  <section id="facilities" class="block">
+    <h2 data-i18n="facilities">Facilities</h2>
+    <div class="cards">
+      <figure class="card"><div class="pic" style="background-image:url(images/fac-classrooms.jpg)">🏫</div><figcaption data-i18n="facClassrooms">Classrooms</figcaption></figure>
+      <figure class="card"><div class="pic" style="background-image:url(images/fac-library.jpg)">📚</div><figcaption data-i18n="facLibrary">Library</figcaption></figure>
+      <figure class="card"><div class="pic" style="background-image:url(images/fac-lab.jpg)">🔬</div><figcaption data-i18n="facLab">Science lab</figcaption></figure>
+      <figure class="card"><div class="pic" style="background-image:url(images/fac-playground.jpg)">⚽</div><figcaption data-i18n="facPlayground">Playground</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 10. NOTICES + ACADEMIC CALENDAR (edit data/notices.json and data/calendar.json) -->
+  <section id="notices" class="block two">
+    <div class="panel">
+      <h2 data-i18n="notices">Notices</h2>
+      <ul id="noticeList" class="list"></ul>
+    </div>
+    <div class="panel">
+      <h2 data-i18n="calendar">Calendar &amp; notices</h2>
+      <ul id="calendarList" class="list"></ul>
+    </div>
+  </section>
+
+  <!-- 11. QUESTION PAPER SEARCH -->
+  <section id="papers" class="block band">
+    <h2 data-i18n="papers">Question papers</h2>
+    <p data-i18n="papersHelp">Type class, subject and year. Example: 10 science 2024</p>
+    <form id="searchForm" class="search">
+      <input id="q" name="q" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="e.g. 10 science 2024" aria-label="Search question papers">
+      <button class="btn" type="submit" data-i18n="search">Search</button>
+    </form>
+    <div class="classes" id="classButtons"></div>
+    <p id="searchStatus" class="status" role="status"></p>
+    <ul id="results" class="list results"></ul>
+  </section>
+
+  <!-- 12. ADMISSIONS ENQUIRY + FEES -->
+  <section id="admissions" class="block two">
+    <div>
+      <h2 data-i18n="admissions">Admissions</h2>
+      <p data-i18n="admText">Leave your details and the school will call you back.</p>
+      <form id="enquiryForm" class="form">
+        <label><span data-i18n="name">Parent's name</span><input id="eName" name="name" required maxlength="80"></label>
+        <label><span data-i18n="phone">Phone number</span><input id="ePhone" name="phone" type="tel" required pattern="[0-9 +]{10,14}"></label>
+        <label><span data-i18n="classWanted">Class for admission</span><input id="eClass" name="cls" maxlength="20"></label>
+        <label><span data-i18n="message">Message</span><textarea id="eMsg" name="message" rows="3" maxlength="1000"></textarea></label>
+        <!-- HONEYPOT: hidden from people, bots fill it in -->
+        <label class="hp" aria-hidden="true">Website<input id="eWebsite" name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn" type="submit" data-i18n="send">Send</button>
+        <p id="enquiryStatus" class="status" role="status"></p>
+      </form>
+    </div>
+    <div class="panel fees">
+      <h3 data-i18n="fees">Fees</h3>
+      <p data-i18n="feesText">Scan the school's UPI QR code at the office, or pay at the office counter.</p>
+      <img src="images/upi-qr.png" alt="School UPI QR code" class="qr" onerror="this.style.display='none'">
+    </div>
+  </section>
+</main>
+
+<!-- 13. FOOTER (dark blue, three columns) -->
+<footer id="contact" class="foot">
+  <div class="cols">
+    <div>
+      <strong data-i18n="schoolName">Holy Children School</strong>
+      <!-- CHANGE: real address, phone, timings -->
+      <p>Jayanagar, Hassan, Karnataka</p>
+      <p data-i18n="timings">School hours: Monday to Saturday, 9:00 AM to 4:00 PM</p>
+    </div>
+    <div>
+      <strong data-i18n="quickLinks">Quick links</strong>
+      <p><a href="#papers" data-i18n="papers">Question papers</a><br><a href="#notices" data-i18n="notices">Notices</a><br><a href="#admissions" data-i18n="admissions">Admissions</a></p>
+    </div>
+    <div>
+      <strong data-i18n="contact">Contact</strong>
+      <p><a href="tel:+910000000000">📞 +91 00000 00000</a><br><a href="https://maps.google.com/?q=Holy+Children+School+Jayanagar+Hassan">📍 <span data-i18n="directions">Directions</span></a></p>
+    </div>
+  </div>
+  <p class="copy">© <span id="year"></span> Holy Children School · Saraswathi Education Trust</p>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
